@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLW Unite - Inscrição e Check-in</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #09090B;          /* Fundo bem escuro */
+            --surface-color: #121214;     /* Fundo de cards/inputs */
+            --border-color: #323238;      /* Cor das bordas */
+            --text-primary: #F3F4F6;      /* Branco gelo */
+            --text-secondary: #9CA3AF;    /* Cinza claro */
+            --brand-color: #F48F56;       /* Laranja NLW */
+            --brand-dark: #cc703d;
+            --success-color: #4ADE80;     /* Verde check-in */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            background: #202024;
+            width: fit-content;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Títulos */
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Formulário de Inscrição */
+        form {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap; /* Para telas menores */
+        }
+
+        .input-wrapper {
+            flex: 1;
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            height: 3.5rem; /* Altura do input */
+        }
+
+        /* Efeito de foco na borda */
+        .input-wrapper:focus-within {
+            border-color: var(--brand-color);
+        }
+
+        .input-wrapper input {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            width: 100%;
+            height: 100%;
+            padding-left: 0.75rem;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .input-wrapper .icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button[type="submit"] {
+            background-color: var(--brand-color);
+            color: #09090B;
+            border: none;
+            border-radius: 8px;
+            padding: 0 2rem;
+            height: 3.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: background 0.2s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--brand-dark);
+        }
+
+        /* Tabela */
+        .table-container {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden; /* Para as bordas arredondadas funcionarem */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: var(--surface-color);
+            text-align: left;
+        }
+
+        th {
+            padding: 1rem 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Estilo específico da primeira coluna (Nome/Email) */
+        td .user-info strong {
+            display: block;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        td .user-info span {
+            font-size: 0.75rem;
+        }
+
+        /* Botão de Check-in (Texto verde) */
+        button.checkin-btn {
+            background: none;
+            border: none;
+            color: var(--success-color);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+
+        button.checkin-btn:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsividade simples para celular */
+        @media (max-width: 600px) {
+            form {
+                flex-direction: column;
+            }
+
+            button[type="submit"] {
+                width: 100%;
+            }
+
+            /* Permitir scroll horizontal na tabela em telas muito pequenas */
+            .table-container {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F48F56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+        </div>
+    </header>
+
+    <main>
+        <section class="subscription">
+            <h3>Inscrição</h3>
+            <form id="form">
+                <div class="input-wrapper">
+                    <div class="icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </div>
+                    <input type="text" id="name" placeholder="Nome Completo" required>
+                </div>
+
+                <div class="input-wrapper">
+                    <div class="icon">
+                    </div>
+                    <input type="email" id="email" placeholder="Email" required>
+                </div>
+
+                <button type="submit">REALIZAR INSCRIÇÃO</button>
+            </form>
+        </section>
+
+        <section class="participants">
+            <h3>Participantes</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th style="width: 40%;">Participante</th>
+                        <th>Data da inscrição</th>
+                        <th>Data do check-in</th>
+                    </tr>
+                    </thead>
+                    <tbody id="tbody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    // Dados iniciais (simulando um banco de dados)
+    let participants = [
+        {
+            name: "Diego Fernandes",
+            email: "diego@gmail.com",
+            dataInscricao: new Date(2024, 2, 1, 19, 23),
+            dataCheckIn: new Date(2024, 2, 1, 20, 20)
+        },
+        {
+            name: "Mayk Brito",
+            email: "mayk@gmail.com",
+            dataInscricao: new Date(2024, 2, 23, 19, 23),
+            dataCheckIn: null
+        },
+        {
+            name: "Ana Souza",
+            email: "ana@gmail.com",
+            dataInscricao: new Date(2024, 0, 3, 19, 23),
+            dataCheckIn: new Date(2024, 0, 4, 20, 20)
+        },
+        {
+            name: "João Silva",
+            email: "joao@gmail.com",
+            dataInscricao: new Date(2023, 10, 5, 19, 23),
+            dataCheckIn: new Date(2023, 10, 5, 20, 20)
+        }
+    ];
+
+    // Função auxiliar para criar a mensagem "há x tempo"
+    const timeAgo = (date) => {
+        const seconds = Math.floor((new Date() - date) / 1000);
+
+        let interval = seconds / 31536000;
+        if (interval > 1) return `há ${Math.floor(interval)} anos`;
+
+        interval = seconds / 2592000;
+        if (interval > 1) return `há ${Math.floor(interval)} meses`;
+
+        interval = seconds / 86400;
+        if (interval > 1) return `há ${Math.floor(interval)} dias`;
+
+        interval = seconds / 3600;
+        if (interval > 1) return `há ${Math.floor(interval)} horas`;
+
+        return "há alguns minutos";
+    };
+
+    // Função para atualizar a tabela no HTML
+    const updateTable = () => {
+        const tbody = document.getElementById('tbody');
+        tbody.innerHTML = ""; // Limpa a tabela antes de recriar
+
+        participants.forEach((participant) => {
+            const tr = document.createElement('tr');
+
+            // Lógica do check-in: Se tiver data mostra "há x tempo", se não, mostra botão
+            const checkInStatus = participant.dataCheckIn
+                ? `<span style="color: #9CA3AF">${timeAgo(participant.dataCheckIn)}</span>`
+                : `<button class="checkin-btn" onclick="makeCheckIn('${participant.email}')">Confirmar check-in</button>`;
+
+            tr.innerHTML = `
+              <td>
+                <div class="user-info">
+                  <strong>${participant.name}</strong>
+                  <span>${participant.email}</span>
+                </div>
+              </td>
+              <td>${timeAgo(participant.dataInscricao)}</td>
+              <td>${checkInStatus}</td>
+            `;
+
+            tbody.appendChild(tr);
+        });
+    };
+
+    // Adicionar novo participante
+    const form = document.getElementById('form');
+    form.addEventListener('submit', (event) => {
+        event.preventDefault(); // Não recarregar a página
+
+        const formData = new FormData(event.target);
+
+        const newParticipant = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            dataInscricao: new Date(),
+            dataCheckIn: null
+        };
+
+        // Adiciona no topo da lista
+        participants = [newParticipant, ...participants];
+        updateTable();
+
+        // Limpar campos
+        document.getElementById('name').value = "";
+        document.getElementById('email').value = "";
+    });
+
+    // Função de fazer check-in (exposta no window para o onclick funcionar)
+    window.makeCheckIn = (email) => {
+        const confirmMessage = "Tem certeza que deseja fazer o check-in?";
+        if(!confirm(confirmMessage)) return;
+
+        // Encontra o participante e atualiza
+        participants = participants.map((p) => {
+            if(p.email === email) {
+                return { ...p, dataCheckIn: new Date() };
+            }
+            return p;
+        });
+
+        updateTable();
+    };
+
+    // Carregar tabela ao iniciar
+    updateTable();
+</script>
+</body>
+</html>
